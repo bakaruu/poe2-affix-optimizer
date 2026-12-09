@@ -29,6 +29,7 @@ class ProcessPobBridgeTest {
 
     static ProcessPobBridge bridge;
     static PobBuild build;
+    static PobBuild flameblast;
 
     static boolean pobInstalled() {
         return Files.isExecutable(Path.of(".pob/bin/luajit"))
@@ -43,6 +44,9 @@ class ProcessPobBridgeTest {
         bridge = new ProcessPobBridge(props, JsonMapper.builder().build(), new SimpleMeterRegistry());
         try (var in = ProcessPobBridgeTest.class.getResourceAsStream("/builds/ranger-fireball-level1.xml")) {
             build = PobBuild.ofXml(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        try (var in = ProcessPobBridgeTest.class.getResourceAsStream("/builds/sorceress-flameblast-level60.xml")) {
+            flameblast = PobBuild.ofXml(new String(in.readAllBytes(), StandardCharsets.UTF_8));
         }
     }
 
@@ -114,5 +118,66 @@ class ProcessPobBridgeTest {
         }
         assertThat(sequential.getLast()).isGreaterThan(sequential.getFirst());
         assertThat(bridge.readyWorkers()).isEqualTo(2);
+    }
+
+    @Test
+    void listsSkillGroupsAndSwitchesTheMainSkill() {
+        LoadedBuild loaded = bridge.load(flameblast);
+        assertThat(loaded.mainSkill()).isEqualTo("Flameblast");
+        assertThat(loaded.skills()).extracting(SkillGroup::activeSkill).containsExactly("Flameblast", "Fireball");
+        assertThat(loaded.skills().getFirst().main()).isTrue();
+        assertThat(loaded.skills().getFirst().gems()).filteredOn(SkillGroup.Gem::support).hasSize(3);
+        assertThat(loaded.points().used()).isEqualTo(42);
+        assertThat(loaded.points().available()).isGreaterThan(42);
+
+        LoadedBuild fireball = bridge.load(flameblast.withMainSocketGroup(2));
+        assertThat(fireball.mainSkill()).isEqualTo("Fireball");
+        assertThat(fireball.skills().get(1).main()).isTrue();
+        assertThat(fireball.stats().dps()).isNotEqualTo(loaded.stats().dps());
+    }
+
+    @Test
+    void passiveWhatIfs() {
+        PassiveReport tree = bridge.passives(flameblast, 3);
+        assertThat(tree.base().dps()).isPositive();
+        assertThat(tree.add()).isNotEmpty().allMatch(n -> n.distance() >= 1 && n.distance() <= 3);
+        assertThat(tree.add()).allMatch(n -> n.path().size() == n.distance() - 1);
+        // a spell damage node next to the tree adds damage
+        assertThat(tree.add()).anyMatch(n -> n.stats().stream().anyMatch(s -> s.contains("increased Spell Damage"))
+                && n.result().dps() > tree.base().dps());
+        assertThat(tree.remove()).isNotEmpty().allMatch(n -> n.distance() == 0);
+    }
+
+    @Test
+    void supportWhatIfs() {
+        SupportReport gems = bridge.supports(flameblast, null);
+        assertThat(gems.activeSkill()).isEqualTo("Flameblast");
+        assertThat(gems.supports()).extracting(SupportReport.CurrentSupport::name)
+                .containsExactly("Controlled Destruction", "Fire Penetration I", "Magnified Area I");
+        SupportReport.CurrentSupport pen = gems.supports().get(1);
+        // fire penetration helps a fire skill: without it there is less damage
+        assertThat(pen.without().dps()).isLessThan(gems.base().dps());
+        assertThat(pen.swaps()).hasSizeGreaterThan(20)
+                .noneMatch(o -> o.name().equals("Controlled Destruction"));
+        // the gems are put back: the build is unchanged afterwards
+        assertThat(bridge.load(flameblast).stats().dps()).isEqualTo(gems.base().dps());
+        assertThat(bridge.supports(flameblast, 1).base().dps()).isEqualTo(gems.base().dps());
+    }
+
+    @Test
+    void comparesTwoBuildsPartByPart() {
+        // the same build ten levels higher: only the level differs
+        String xml = PobXml.withBuildAttribute(flameblast.xml(), "level", "70");
+        PobBuild stronger = PobBuild.ofXml(xml);
+        var report = new dev.bakaru.affixoptimizer.advisor.BuildComparer(bridge).compare(flameblast, stronger);
+
+        assertThat(report.mine().mainSkill()).isEqualTo("Flameblast");
+        assertThat(report.theirs().level()).isEqualTo(70);
+        assertThat(report.alone()).extracting(dev.bakaru.affixoptimizer.advisor.CompareReport.Step::what)
+                .anyMatch(w -> w.startsWith("Nivel del personaje"));
+        // config, gems, tree and gear are identical: those steps change nothing
+        assertThat(report.path()).allMatch(s -> s.changes().isEmpty());
+        assertThat(report.items()).isEmpty();
+        assertThat(report.gems()).isEmpty();
     }
 }

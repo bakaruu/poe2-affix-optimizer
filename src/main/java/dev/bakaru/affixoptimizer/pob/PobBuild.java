@@ -25,6 +25,22 @@ public record PobBuild(String id, String xml) {
         return ofXml(PobBuildCodes.toXml(codeOrXml));
     }
 
+    /**
+     * The same build with another main skill: PoB calculates DPS for skill group {@code group} (1-based, as in
+     * PoB's "Main Skill" list and in {@link LoadedBuild#skills()}). The id changes with it.
+     */
+    public PobBuild withMainSocketGroup(int group) {
+        if (group < 1) {
+            throw new IllegalArgumentException("skill group numbers start at 1");
+        }
+        return ofXml(PobXml.withBuildAttribute(xml, "mainSocketGroup", String.valueOf(group)));
+    }
+
+    /** {@link #withMainSocketGroup} when {@code group} is given, else this build. */
+    public PobBuild withMainSocketGroup(Integer group) {
+        return group == null ? this : withMainSocketGroup(group.intValue());
+    }
+
     private static String sha256(String text) {
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8));
