@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: poe2-affix-optimizer
+  threads:
+    virtual:
+      enabled: true
+
+# Path of Building (PoE2). Run scripts/setup-pob.sh once to fetch PoB2 and build LuaJIT into .pob/
+pob:
+  mode: process            # process = real PoB2 via LuaJIT; fake = made-up numbers, no Lua needed
+  home: .pob/PathOfBuilding-PoE2
+  luajit: .pob/bin/luajit  # LuaJIT from July 2026 or newer (PoB2 uses "+="); a bare "luajit" uses PATH
+  bridge-script: pob-bridge/bridge.lua
+  lua-cpath: .pob/lib/?.so # where lua-utf8.so is
+  workers: 2               # LuaJIT processes calculating in parallel; this sets real speed
+  startup-timeout: 120s
+  call-timeout: 60s
+
+jobs:
+  threads: 2               # whole optimisations running at once (POST /api/jobs)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

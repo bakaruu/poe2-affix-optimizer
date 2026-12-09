@@ -1,0 +1,1632 @@
+{
+  "itemClass":"Ring",
+  "slots":["Ring 1","Ring 2"],
+  "bases":["Abyssal Signet","Amethyst Ring","Biostatic Ring","Breach Ring","Dusk Ring","Emerald Ring","Gloam Ring","Gold Ring","Grasping Ring","Iron Ring","Kinetic Ring","Lazuli Ring","Mnemonic Ring","Oneiric Ring","Pearl Ring","Penumbra Ring","Prismatic Ring","Refined Breach Ring","Ring","Ruby Ring","Sapphire Ring","Tenebrous Ring","Topaz Ring","Two-Stone Ring","Unset Ring","Vitalic Ring"],
+  "gameVersion":"PathOfBuilding-PoE2 0.24.0",
+  "source":"PathOfBuilding-PoE2 src/Data/ModItem.lua, weight key 'ring', best roll of each tier",
+  "affixes":[{
+      "id":"AllAttributes4",
+      "group":"AllAttributes",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":33,
+      "lines":["+13 to all Attributes"],
+      "tags":["attribute"]
+    },{
+      "id":"AllAttributes3",
+      "group":"AllAttributes",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":22,
+      "lines":["+10 to all Attributes"],
+      "tags":["attribute"]
+    },{
+      "id":"AllAttributes2",
+      "group":"AllAttributes",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":11,
+      "lines":["+7 to all Attributes"],
+      "tags":["attribute"]
+    },{
+      "id":"AllAttributes1",
+      "group":"AllAttributes",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":1,
+      "lines":["+4 to all Attributes"],
+      "tags":["attribute"]
+    },{
+      "id":"AllResistances5",
+      "group":"AllResistances",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":68,
+      "lines":["+16% to all Elemental Resistances"],
+      "tags":["cold_resistance","elemental_resistance","fire_resistance","lightning_resistance","elemental","fire","cold","lightning","resistance"]
+    },{
+      "id":"AllResistances4",
+      "group":"AllResistances",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":54,
+      "lines":["+14% to all Elemental Resistances"],
+      "tags":["cold_resistance","elemental_resistance","fire_resistance","lightning_resistance","elemental","fire","cold","lightning","resistance"]
+    },{
+      "id":"AllResistances3",
+      "group":"AllResistances",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":40,
+      "lines":["+11% to all Elemental Resistances"],
+      "tags":["cold_resistance","elemental_resistance","fire_resistance","lightning_resistance","elemental","fire","cold","lightning","resistance"]
+    },{
+      "id":"AllResistances2",
+      "group":"AllResistances",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":26,
+      "lines":["+8% to all Elemental Resistances"],
+      "tags":["cold_resistance","elemental_resistance","fire_resistance","lightning_resistance","elemental","fire","cold","lightning","resistance"]
+    },{
+      "id":"AllResistances1",
+      "group":"AllResistances",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":12,
+      "lines":["+5% to all Elemental Resistances"],
+      "tags":["cold_resistance","elemental_resistance","fire_resistance","lightning_resistance","elemental","fire","cold","lightning","resistance"]
+    },{
+      "id":"ChaosResist6",
+      "group":"ChaosResistance",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":81,
+      "lines":["+27% to Chaos Resistance"],
+      "tags":["chaos_resistance","chaos","resistance"]
+    },{
+      "id":"ChaosResist5",
+      "group":"ChaosResistance",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":68,
+      "lines":["+23% to Chaos Resistance"],
+      "tags":["chaos_resistance","chaos","resistance"]
+    },{
+      "id":"ChaosResist4",
+      "group":"ChaosResistance",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":56,
+      "lines":["+19% to Chaos Resistance"],
+      "tags":["chaos_resistance","chaos","resistance"]
+    },{
+      "id":"ChaosResist3",
+      "group":"ChaosResistance",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":44,
+      "lines":["+15% to Chaos Resistance"],
+      "tags":["chaos_resistance","chaos","resistance"]
+    },{
+      "id":"ChaosResist2",
+      "group":"ChaosResistance",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":30,
+      "lines":["+11% to Chaos Resistance"],
+      "tags":["chaos_resistance","chaos","resistance"]
+    },{
+      "id":"ChaosResist1",
+      "group":"ChaosResistance",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":16,
+      "lines":["+7% to Chaos Resistance"],
+      "tags":["chaos_resistance","chaos","resistance"]
+    },{
+      "id":"AddedColdDamage9",
+      "group":"ColdDamage",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":75,
+      "lines":["Adds 24 to 37 Cold damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","cold","attack"]
+    },{
+      "id":"AddedColdDamage8",
+      "group":"ColdDamage",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":65,
+      "lines":["Adds 20 to 31 Cold damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","cold","attack"]
+    },{
+      "id":"AddedColdDamage7",
+      "group":"ColdDamage",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":60,
+      "lines":["Adds 15 to 24 Cold damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","cold","attack"]
+    },{
+      "id":"AddedColdDamage6",
+      "group":"ColdDamage",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":54,
+      "lines":["Adds 13 to 21 Cold damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","cold","attack"]
+    },{
+      "id":"AddedColdDamage5",
+      "group":"ColdDamage",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":46,
+      "lines":["Adds 10 to 17 Cold damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","cold","attack"]
+    },{
+      "id":"AddedColdDamage4",
+      "group":"ColdDamage",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":33,
+      "lines":["Adds 8 to 14 Cold damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","cold","attack"]
+    },{
+      "id":"AddedColdDamage3",
+      "group":"ColdDamage",
+      "type":"PREFIX",
+      "tier":7,
+      "minLevel":16,
+      "lines":["Adds 6 to 11 Cold damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","cold","attack"]
+    },{
+      "id":"AddedColdDamage2",
+      "group":"ColdDamage",
+      "type":"PREFIX",
+      "tier":8,
+      "minLevel":8,
+      "lines":["Adds 4 to 8 Cold damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","cold","attack"]
+    },{
+      "id":"AddedColdDamage1",
+      "group":"ColdDamage",
+      "type":"PREFIX",
+      "tier":9,
+      "minLevel":1,
+      "lines":["Adds 1 to 3 Cold damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","cold","attack"]
+    },{
+      "id":"ColdDamagePercent6",
+      "group":"ColdDamagePercentage",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":75,
+      "lines":["30% increased Cold Damage"],
+      "tags":["elemental_damage","damage","elemental","cold"]
+    },{
+      "id":"ColdDamagePercent5",
+      "group":"ColdDamagePercentage",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":65,
+      "lines":["26% increased Cold Damage"],
+      "tags":["elemental_damage","damage","elemental","cold"]
+    },{
+      "id":"ColdDamagePercent4",
+      "group":"ColdDamagePercentage",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":46,
+      "lines":["22% increased Cold Damage"],
+      "tags":["elemental_damage","damage","elemental","cold"]
+    },{
+      "id":"ColdDamagePercent3",
+      "group":"ColdDamagePercentage",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":33,
+      "lines":["17% increased Cold Damage"],
+      "tags":["elemental_damage","damage","elemental","cold"]
+    },{
+      "id":"ColdDamagePercent2",
+      "group":"ColdDamagePercentage",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":16,
+      "lines":["12% increased Cold Damage"],
+      "tags":["elemental_damage","damage","elemental","cold"]
+    },{
+      "id":"ColdDamagePercent1",
+      "group":"ColdDamagePercentage",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":8,
+      "lines":["7% increased Cold Damage"],
+      "tags":["elemental_damage","damage","elemental","cold"]
+    },{
+      "id":"ColdResist8",
+      "group":"ColdResistance",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":82,
+      "lines":["+45% to Cold Resistance"],
+      "tags":["cold_resistance","elemental_resistance","elemental","cold","resistance"]
+    },{
+      "id":"ColdResist7",
+      "group":"ColdResistance",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":71,
+      "lines":["+40% to Cold Resistance"],
+      "tags":["cold_resistance","elemental_resistance","elemental","cold","resistance"]
+    },{
+      "id":"ColdResist6",
+      "group":"ColdResistance",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":60,
+      "lines":["+35% to Cold Resistance"],
+      "tags":["cold_resistance","elemental_resistance","elemental","cold","resistance"]
+    },{
+      "id":"ColdResist5",
+      "group":"ColdResistance",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":50,
+      "lines":["+30% to Cold Resistance"],
+      "tags":["cold_resistance","elemental_resistance","elemental","cold","resistance"]
+    },{
+      "id":"ColdResist4",
+      "group":"ColdResistance",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":38,
+      "lines":["+25% to Cold Resistance"],
+      "tags":["cold_resistance","elemental_resistance","elemental","cold","resistance"]
+    },{
+      "id":"ColdResist3",
+      "group":"ColdResistance",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":26,
+      "lines":["+20% to Cold Resistance"],
+      "tags":["cold_resistance","elemental_resistance","elemental","cold","resistance"]
+    },{
+      "id":"ColdResist2",
+      "group":"ColdResistance",
+      "type":"SUFFIX",
+      "tier":7,
+      "minLevel":14,
+      "lines":["+15% to Cold Resistance"],
+      "tags":["cold_resistance","elemental_resistance","elemental","cold","resistance"]
+    },{
+      "id":"ColdResist1",
+      "group":"ColdResistance",
+      "type":"SUFFIX",
+      "tier":8,
+      "minLevel":1,
+      "lines":["+10% to Cold Resistance"],
+      "tags":["cold_resistance","elemental_resistance","elemental","cold","resistance"]
+    },{
+      "id":"Dexterity8",
+      "group":"Dexterity",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":74,
+      "lines":["+33 to Dexterity"],
+      "tags":["attribute"]
+    },{
+      "id":"Dexterity7",
+      "group":"Dexterity",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":66,
+      "lines":["+30 to Dexterity"],
+      "tags":["attribute"]
+    },{
+      "id":"Dexterity6",
+      "group":"Dexterity",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":55,
+      "lines":["+27 to Dexterity"],
+      "tags":["attribute"]
+    },{
+      "id":"Dexterity5",
+      "group":"Dexterity",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":44,
+      "lines":["+24 to Dexterity"],
+      "tags":["attribute"]
+    },{
+      "id":"Dexterity4",
+      "group":"Dexterity",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":33,
+      "lines":["+20 to Dexterity"],
+      "tags":["attribute"]
+    },{
+      "id":"Dexterity3",
+      "group":"Dexterity",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":22,
+      "lines":["+16 to Dexterity"],
+      "tags":["attribute"]
+    },{
+      "id":"Dexterity2",
+      "group":"Dexterity",
+      "type":"SUFFIX",
+      "tier":7,
+      "minLevel":11,
+      "lines":["+12 to Dexterity"],
+      "tags":["attribute"]
+    },{
+      "id":"Dexterity1",
+      "group":"Dexterity",
+      "type":"SUFFIX",
+      "tier":8,
+      "minLevel":1,
+      "lines":["+8 to Dexterity"],
+      "tags":["attribute"]
+    },{
+      "id":"IncreasedEvasionRating9",
+      "group":"EvasionRating",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":70,
+      "lines":["+233 to Evasion Rating"],
+      "tags":["defences","evasion"]
+    },{
+      "id":"IncreasedEvasionRating8",
+      "group":"EvasionRating",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":65,
+      "lines":["+202 to Evasion Rating"],
+      "tags":["defences","evasion"]
+    },{
+      "id":"IncreasedEvasionRating7",
+      "group":"EvasionRating",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":54,
+      "lines":["+174 to Evasion Rating"],
+      "tags":["defences","evasion"]
+    },{
+      "id":"IncreasedEvasionRating6",
+      "group":"EvasionRating",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":46,
+      "lines":["+141 to Evasion Rating"],
+      "tags":["defences","evasion"]
+    },{
+      "id":"IncreasedEvasionRating5",
+      "group":"EvasionRating",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":33,
+      "lines":["+107 to Evasion Rating"],
+      "tags":["defences","evasion"]
+    },{
+      "id":"IncreasedEvasionRating4",
+      "group":"EvasionRating",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":25,
+      "lines":["+79 to Evasion Rating"],
+      "tags":["defences","evasion"]
+    },{
+      "id":"IncreasedEvasionRating3",
+      "group":"EvasionRating",
+      "type":"PREFIX",
+      "tier":7,
+      "minLevel":16,
+      "lines":["+51 to Evasion Rating"],
+      "tags":["defences","evasion"]
+    },{
+      "id":"IncreasedEvasionRating2",
+      "group":"EvasionRating",
+      "type":"PREFIX",
+      "tier":8,
+      "minLevel":11,
+      "lines":["+38 to Evasion Rating"],
+      "tags":["defences","evasion"]
+    },{
+      "id":"IncreasedEvasionRating1",
+      "group":"EvasionRating",
+      "type":"PREFIX",
+      "tier":9,
+      "minLevel":1,
+      "lines":["+17 to Evasion Rating"],
+      "tags":["defences","evasion"]
+    },{
+      "id":"AddedFireDamage9",
+      "group":"FireDamage",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":75,
+      "lines":["Adds 29 to 45 Fire damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","fire","attack"]
+    },{
+      "id":"AddedFireDamage8",
+      "group":"FireDamage",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":65,
+      "lines":["Adds 24 to 36 Fire damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","fire","attack"]
+    },{
+      "id":"AddedFireDamage7",
+      "group":"FireDamage",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":60,
+      "lines":["Adds 19 to 32 Fire damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","fire","attack"]
+    },{
+      "id":"AddedFireDamage6",
+      "group":"FireDamage",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":54,
+      "lines":["Adds 16 to 26 Fire damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","fire","attack"]
+    },{
+      "id":"AddedFireDamage5",
+      "group":"FireDamage",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":46,
+      "lines":["Adds 13 to 20 Fire damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","fire","attack"]
+    },{
+      "id":"AddedFireDamage4",
+      "group":"FireDamage",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":33,
+      "lines":["Adds 11 to 17 Fire damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","fire","attack"]
+    },{
+      "id":"AddedFireDamage3",
+      "group":"FireDamage",
+      "type":"PREFIX",
+      "tier":7,
+      "minLevel":16,
+      "lines":["Adds 8 to 13 Fire damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","fire","attack"]
+    },{
+      "id":"AddedFireDamage2",
+      "group":"FireDamage",
+      "type":"PREFIX",
+      "tier":8,
+      "minLevel":8,
+      "lines":["Adds 5 to 9 Fire damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","fire","attack"]
+    },{
+      "id":"AddedFireDamage1",
+      "group":"FireDamage",
+      "type":"PREFIX",
+      "tier":9,
+      "minLevel":1,
+      "lines":["Adds 2 to 3 Fire damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","fire","attack"]
+    },{
+      "id":"FireDamagePercent6",
+      "group":"FireDamagePercentage",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":75,
+      "lines":["30% increased Fire Damage"],
+      "tags":["elemental_damage","damage","elemental","fire"]
+    },{
+      "id":"FireDamagePercent5",
+      "group":"FireDamagePercentage",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":65,
+      "lines":["26% increased Fire Damage"],
+      "tags":["elemental_damage","damage","elemental","fire"]
+    },{
+      "id":"FireDamagePercent4",
+      "group":"FireDamagePercentage",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":46,
+      "lines":["22% increased Fire Damage"],
+      "tags":["elemental_damage","damage","elemental","fire"]
+    },{
+      "id":"FireDamagePercent3",
+      "group":"FireDamagePercentage",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":33,
+      "lines":["17% increased Fire Damage"],
+      "tags":["elemental_damage","damage","elemental","fire"]
+    },{
+      "id":"FireDamagePercent2",
+      "group":"FireDamagePercentage",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":16,
+      "lines":["12% increased Fire Damage"],
+      "tags":["elemental_damage","damage","elemental","fire"]
+    },{
+      "id":"FireDamagePercent1",
+      "group":"FireDamagePercentage",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":8,
+      "lines":["7% increased Fire Damage"],
+      "tags":["elemental_damage","damage","elemental","fire"]
+    },{
+      "id":"FireResist8",
+      "group":"FireResistance",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":82,
+      "lines":["+45% to Fire Resistance"],
+      "tags":["elemental_resistance","fire_resistance","elemental","fire","resistance"]
+    },{
+      "id":"FireResist7",
+      "group":"FireResistance",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":71,
+      "lines":["+40% to Fire Resistance"],
+      "tags":["elemental_resistance","fire_resistance","elemental","fire","resistance"]
+    },{
+      "id":"FireResist6",
+      "group":"FireResistance",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":60,
+      "lines":["+35% to Fire Resistance"],
+      "tags":["elemental_resistance","fire_resistance","elemental","fire","resistance"]
+    },{
+      "id":"FireResist5",
+      "group":"FireResistance",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":48,
+      "lines":["+30% to Fire Resistance"],
+      "tags":["elemental_resistance","fire_resistance","elemental","fire","resistance"]
+    },{
+      "id":"FireResist4",
+      "group":"FireResistance",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":36,
+      "lines":["+25% to Fire Resistance"],
+      "tags":["elemental_resistance","fire_resistance","elemental","fire","resistance"]
+    },{
+      "id":"FireResist3",
+      "group":"FireResistance",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":24,
+      "lines":["+20% to Fire Resistance"],
+      "tags":["elemental_resistance","fire_resistance","elemental","fire","resistance"]
+    },{
+      "id":"FireResist2",
+      "group":"FireResistance",
+      "type":"SUFFIX",
+      "tier":7,
+      "minLevel":12,
+      "lines":["+15% to Fire Resistance"],
+      "tags":["elemental_resistance","fire_resistance","elemental","fire","resistance"]
+    },{
+      "id":"FireResist1",
+      "group":"FireResistance",
+      "type":"SUFFIX",
+      "tier":8,
+      "minLevel":1,
+      "lines":["+10% to Fire Resistance"],
+      "tags":["elemental_resistance","fire_resistance","elemental","fire","resistance"]
+    },{
+      "id":"IncreasedAccuracy8",
+      "group":"IncreasedAccuracy",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":67,
+      "lines":["+450 to Accuracy Rating"],
+      "tags":["attack"]
+    },{
+      "id":"IncreasedAccuracy7",
+      "group":"IncreasedAccuracy",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":58,
+      "lines":["+346 to Accuracy Rating"],
+      "tags":["attack"]
+    },{
+      "id":"IncreasedAccuracy6",
+      "group":"IncreasedAccuracy",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":48,
+      "lines":["+236 to Accuracy Rating"],
+      "tags":["attack"]
+    },{
+      "id":"IncreasedAccuracy5",
+      "group":"IncreasedAccuracy",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":36,
+      "lines":["+167 to Accuracy Rating"],
+      "tags":["attack"]
+    },{
+      "id":"IncreasedAccuracy4",
+      "group":"IncreasedAccuracy",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":26,
+      "lines":["+123 to Accuracy Rating"],
+      "tags":["attack"]
+    },{
+      "id":"IncreasedAccuracy3",
+      "group":"IncreasedAccuracy",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":18,
+      "lines":["+84 to Accuracy Rating"],
+      "tags":["attack"]
+    },{
+      "id":"IncreasedAccuracy2",
+      "group":"IncreasedAccuracy",
+      "type":"PREFIX",
+      "tier":7,
+      "minLevel":11,
+      "lines":["+60 to Accuracy Rating"],
+      "tags":["attack"]
+    },{
+      "id":"IncreasedAccuracy1",
+      "group":"IncreasedAccuracy",
+      "type":"PREFIX",
+      "tier":8,
+      "minLevel":1,
+      "lines":["+32 to Accuracy Rating"],
+      "tags":["attack"]
+    },{
+      "id":"CastSpeedJewellery5",
+      "group":"IncreasedCastSpeed",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":60,
+      "lines":["24% increased Cast Speed"],
+      "tags":["caster_speed","caster","speed"]
+    },{
+      "id":"CastSpeedJewellery4",
+      "group":"IncreasedCastSpeed",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":51,
+      "lines":["21% increased Cast Speed"],
+      "tags":["caster_speed","caster","speed"]
+    },{
+      "id":"CastSpeedJewellery3",
+      "group":"IncreasedCastSpeed",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":35,
+      "lines":["18% increased Cast Speed"],
+      "tags":["caster_speed","caster","speed"]
+    },{
+      "id":"CastSpeedJewellery2",
+      "group":"IncreasedCastSpeed",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":18,
+      "lines":["15% increased Cast Speed"],
+      "tags":["caster_speed","caster","speed"]
+    },{
+      "id":"CastSpeedJewellery1",
+      "group":"IncreasedCastSpeed",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":1,
+      "lines":["12% increased Cast Speed"],
+      "tags":["caster_speed","caster","speed"]
+    },{
+      "id":"ChaosDamagePercent6",
+      "group":"IncreasedChaosDamage",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":75,
+      "lines":["30% increased Chaos Damage"],
+      "tags":["chaos_damage","damage","chaos"]
+    },{
+      "id":"ChaosDamagePercent5",
+      "group":"IncreasedChaosDamage",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":65,
+      "lines":["26% increased Chaos Damage"],
+      "tags":["chaos_damage","damage","chaos"]
+    },{
+      "id":"ChaosDamagePercent4",
+      "group":"IncreasedChaosDamage",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":46,
+      "lines":["22% increased Chaos Damage"],
+      "tags":["chaos_damage","damage","chaos"]
+    },{
+      "id":"ChaosDamagePercent3",
+      "group":"IncreasedChaosDamage",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":33,
+      "lines":["17% increased Chaos Damage"],
+      "tags":["chaos_damage","damage","chaos"]
+    },{
+      "id":"ChaosDamagePercent2",
+      "group":"IncreasedChaosDamage",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":16,
+      "lines":["12% increased Chaos Damage"],
+      "tags":["chaos_damage","damage","chaos"]
+    },{
+      "id":"ChaosDamagePercent1",
+      "group":"IncreasedChaosDamage",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":8,
+      "lines":["7% increased Chaos Damage"],
+      "tags":["chaos_damage","damage","chaos"]
+    },{
+      "id":"IncreasedLife8",
+      "group":"IncreasedLife",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":54,
+      "lines":["+119 to maximum Life"],
+      "tags":["resource","life"]
+    },{
+      "id":"IncreasedLife7",
+      "group":"IncreasedLife",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":46,
+      "lines":["+99 to maximum Life"],
+      "tags":["resource","life"]
+    },{
+      "id":"IncreasedLife6",
+      "group":"IncreasedLife",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":38,
+      "lines":["+84 to maximum Life"],
+      "tags":["resource","life"]
+    },{
+      "id":"IncreasedLife5",
+      "group":"IncreasedLife",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":33,
+      "lines":["+69 to maximum Life"],
+      "tags":["resource","life"]
+    },{
+      "id":"IncreasedLife4",
+      "group":"IncreasedLife",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":24,
+      "lines":["+59 to maximum Life"],
+      "tags":["resource","life"]
+    },{
+      "id":"IncreasedLife3",
+      "group":"IncreasedLife",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":16,
+      "lines":["+39 to maximum Life"],
+      "tags":["resource","life"]
+    },{
+      "id":"IncreasedLife2",
+      "group":"IncreasedLife",
+      "type":"PREFIX",
+      "tier":7,
+      "minLevel":6,
+      "lines":["+29 to maximum Life"],
+      "tags":["resource","life"]
+    },{
+      "id":"IncreasedLife1",
+      "group":"IncreasedLife",
+      "type":"PREFIX",
+      "tier":8,
+      "minLevel":1,
+      "lines":["+19 to maximum Life"],
+      "tags":["resource","life"]
+    },{
+      "id":"IncreasedMana12",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":75,
+      "lines":["+179 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana11",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":70,
+      "lines":["+164 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana10",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":65,
+      "lines":["+149 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana9",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":60,
+      "lines":["+124 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana8",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":54,
+      "lines":["+104 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana7",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":46,
+      "lines":["+89 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana6",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":7,
+      "minLevel":38,
+      "lines":["+79 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana5",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":8,
+      "minLevel":33,
+      "lines":["+64 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana4",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":9,
+      "minLevel":25,
+      "lines":["+54 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana3",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":10,
+      "minLevel":16,
+      "lines":["+34 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana2",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":11,
+      "minLevel":6,
+      "lines":["+24 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"IncreasedMana1",
+      "group":"IncreasedMana",
+      "type":"PREFIX",
+      "tier":12,
+      "minLevel":1,
+      "lines":["+14 to maximum Mana"],
+      "tags":["resource","mana"]
+    },{
+      "id":"Intelligence8",
+      "group":"Intelligence",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":74,
+      "lines":["+33 to Intelligence"],
+      "tags":["attribute"]
+    },{
+      "id":"Intelligence7",
+      "group":"Intelligence",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":66,
+      "lines":["+30 to Intelligence"],
+      "tags":["attribute"]
+    },{
+      "id":"Intelligence6",
+      "group":"Intelligence",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":55,
+      "lines":["+27 to Intelligence"],
+      "tags":["attribute"]
+    },{
+      "id":"Intelligence5",
+      "group":"Intelligence",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":44,
+      "lines":["+24 to Intelligence"],
+      "tags":["attribute"]
+    },{
+      "id":"Intelligence4",
+      "group":"Intelligence",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":33,
+      "lines":["+20 to Intelligence"],
+      "tags":["attribute"]
+    },{
+      "id":"Intelligence3",
+      "group":"Intelligence",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":22,
+      "lines":["+16 to Intelligence"],
+      "tags":["attribute"]
+    },{
+      "id":"Intelligence2",
+      "group":"Intelligence",
+      "type":"SUFFIX",
+      "tier":7,
+      "minLevel":11,
+      "lines":["+12 to Intelligence"],
+      "tags":["attribute"]
+    },{
+      "id":"Intelligence1",
+      "group":"Intelligence",
+      "type":"SUFFIX",
+      "tier":8,
+      "minLevel":1,
+      "lines":["+8 to Intelligence"],
+      "tags":["attribute"]
+    },{
+      "id":"ItemFoundRarityIncrease3",
+      "group":"ItemFoundRarityIncrease",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":40,
+      "lines":["18% increased Rarity of Items found"],
+      "tags":["drop"]
+    },{
+      "id":"ItemFoundRarityIncrease2",
+      "group":"ItemFoundRarityIncrease",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":24,
+      "lines":["14% increased Rarity of Items found"],
+      "tags":["drop"]
+    },{
+      "id":"ItemFoundRarityIncrease1",
+      "group":"ItemFoundRarityIncrease",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":3,
+      "lines":["10% increased Rarity of Items found"],
+      "tags":["drop"]
+    },{
+      "id":"ItemFoundRarityIncreasePrefix3",
+      "group":"ItemFoundRarityIncreasePrefix",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":47,
+      "lines":["19% increased Rarity of Items found"],
+      "tags":["drop"]
+    },{
+      "id":"ItemFoundRarityIncreasePrefix2",
+      "group":"ItemFoundRarityIncreasePrefix",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":29,
+      "lines":["15% increased Rarity of Items found"],
+      "tags":["drop"]
+    },{
+      "id":"ItemFoundRarityIncreasePrefix1",
+      "group":"ItemFoundRarityIncreasePrefix",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":10,
+      "lines":["11% increased Rarity of Items found"],
+      "tags":["drop"]
+    },{
+      "id":"LifeGainedFromEnemyDeath6",
+      "group":"LifeGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":55,
+      "lines":["Gain 53 Life per enemy killed"],
+      "tags":["resource","life"]
+    },{
+      "id":"LifeGainedFromEnemyDeath5",
+      "group":"LifeGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":44,
+      "lines":["Gain 40 Life per enemy killed"],
+      "tags":["resource","life"]
+    },{
+      "id":"LifeGainedFromEnemyDeath4",
+      "group":"LifeGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":33,
+      "lines":["Gain 28 Life per enemy killed"],
+      "tags":["resource","life"]
+    },{
+      "id":"LifeGainedFromEnemyDeath3",
+      "group":"LifeGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":22,
+      "lines":["Gain 18 Life per enemy killed"],
+      "tags":["resource","life"]
+    },{
+      "id":"LifeGainedFromEnemyDeath2",
+      "group":"LifeGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":11,
+      "lines":["Gain 9 Life per enemy killed"],
+      "tags":["resource","life"]
+    },{
+      "id":"LifeGainedFromEnemyDeath1",
+      "group":"LifeGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":1,
+      "lines":["Gain 6 Life per enemy killed"],
+      "tags":["resource","life"]
+    },{
+      "id":"LifeLeech3",
+      "group":"LifeLeechPermyriad",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":38,
+      "lines":["Leech 7.9% of Physical Attack Damage as Life"],
+      "tags":["resource","life","physical","attack"]
+    },{
+      "id":"LifeLeech2",
+      "group":"LifeLeechPermyriad",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":21,
+      "lines":["Leech 6.9% of Physical Attack Damage as Life"],
+      "tags":["resource","life","physical","attack"]
+    },{
+      "id":"LifeRegeneration7",
+      "group":"LifeRegeneration",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":47,
+      "lines":["18 Life Regeneration per second"],
+      "tags":["flat_life_regen","resource","life"]
+    },{
+      "id":"LifeRegeneration6",
+      "group":"LifeRegeneration",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":35,
+      "lines":["13 Life Regeneration per second"],
+      "tags":["flat_life_regen","resource","life"]
+    },{
+      "id":"LifeRegeneration5",
+      "group":"LifeRegeneration",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":26,
+      "lines":["9 Life Regeneration per second"],
+      "tags":["flat_life_regen","resource","life"]
+    },{
+      "id":"LifeRegeneration4",
+      "group":"LifeRegeneration",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":17,
+      "lines":["6 Life Regeneration per second"],
+      "tags":["flat_life_regen","resource","life"]
+    },{
+      "id":"LifeRegeneration3",
+      "group":"LifeRegeneration",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":11,
+      "lines":["4 Life Regeneration per second"],
+      "tags":["flat_life_regen","resource","life"]
+    },{
+      "id":"LifeRegeneration2",
+      "group":"LifeRegeneration",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":5,
+      "lines":["3 Life Regeneration per second"],
+      "tags":["flat_life_regen","resource","life"]
+    },{
+      "id":"LifeRegeneration1",
+      "group":"LifeRegeneration",
+      "type":"SUFFIX",
+      "tier":7,
+      "minLevel":1,
+      "lines":["2 Life Regeneration per second"],
+      "tags":["flat_life_regen","resource","life"]
+    },{
+      "id":"LightRadiusAndManaRegeneration3",
+      "group":"LightRadiusAndManaRegeneration",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":30,
+      "lines":["22% increased Mana Regeneration Rate","15% increased Light Radius"],
+      "tags":["resource","mana"]
+    },{
+      "id":"LightRadiusAndManaRegeneration2",
+      "group":"LightRadiusAndManaRegeneration",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":15,
+      "lines":["17% increased Mana Regeneration Rate","10% increased Light Radius"],
+      "tags":["resource","mana"]
+    },{
+      "id":"LightRadiusAndManaRegeneration1",
+      "group":"LightRadiusAndManaRegeneration",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":8,
+      "lines":["12% increased Mana Regeneration Rate","5% increased Light Radius"],
+      "tags":["resource","mana"]
+    },{
+      "id":"AddedLightningDamage9",
+      "group":"LightningDamage",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":75,
+      "lines":["Adds 4 to 71 Lightning damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","lightning","attack"]
+    },{
+      "id":"AddedLightningDamage8",
+      "group":"LightningDamage",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":65,
+      "lines":["Adds 3 to 59 Lightning damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","lightning","attack"]
+    },{
+      "id":"AddedLightningDamage7",
+      "group":"LightningDamage",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":60,
+      "lines":["Adds 2 to 47 Lightning damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","lightning","attack"]
+    },{
+      "id":"AddedLightningDamage6",
+      "group":"LightningDamage",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":54,
+      "lines":["Adds 2 to 40 Lightning damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","lightning","attack"]
+    },{
+      "id":"AddedLightningDamage5",
+      "group":"LightningDamage",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":46,
+      "lines":["Adds 1 to 32 Lightning damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","lightning","attack"]
+    },{
+      "id":"AddedLightningDamage4",
+      "group":"LightningDamage",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":33,
+      "lines":["Adds 1 to 27 Lightning damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","lightning","attack"]
+    },{
+      "id":"AddedLightningDamage3",
+      "group":"LightningDamage",
+      "type":"PREFIX",
+      "tier":7,
+      "minLevel":16,
+      "lines":["Adds 1 to 22 Lightning damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","lightning","attack"]
+    },{
+      "id":"AddedLightningDamage2",
+      "group":"LightningDamage",
+      "type":"PREFIX",
+      "tier":8,
+      "minLevel":8,
+      "lines":["Adds 1 to 15 Lightning damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","lightning","attack"]
+    },{
+      "id":"AddedLightningDamage1",
+      "group":"LightningDamage",
+      "type":"PREFIX",
+      "tier":9,
+      "minLevel":1,
+      "lines":["Adds 1 to 6 Lightning damage to Attacks"],
+      "tags":["elemental_damage","damage","elemental","lightning","attack"]
+    },{
+      "id":"LightningDamagePercent6",
+      "group":"LightningDamagePercentage",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":75,
+      "lines":["30% increased Lightning Damage"],
+      "tags":["elemental_damage","damage","elemental","lightning"]
+    },{
+      "id":"LightningDamagePercent5",
+      "group":"LightningDamagePercentage",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":65,
+      "lines":["26% increased Lightning Damage"],
+      "tags":["elemental_damage","damage","elemental","lightning"]
+    },{
+      "id":"LightningDamagePercent4",
+      "group":"LightningDamagePercentage",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":46,
+      "lines":["22% increased Lightning Damage"],
+      "tags":["elemental_damage","damage","elemental","lightning"]
+    },{
+      "id":"LightningDamagePercent3",
+      "group":"LightningDamagePercentage",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":33,
+      "lines":["17% increased Lightning Damage"],
+      "tags":["elemental_damage","damage","elemental","lightning"]
+    },{
+      "id":"LightningDamagePercent2",
+      "group":"LightningDamagePercentage",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":16,
+      "lines":["12% increased Lightning Damage"],
+      "tags":["elemental_damage","damage","elemental","lightning"]
+    },{
+      "id":"LightningDamagePercent1",
+      "group":"LightningDamagePercentage",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":8,
+      "lines":["7% increased Lightning Damage"],
+      "tags":["elemental_damage","damage","elemental","lightning"]
+    },{
+      "id":"LightningResist8",
+      "group":"LightningResistance",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":82,
+      "lines":["+45% to Lightning Resistance"],
+      "tags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"]
+    },{
+      "id":"LightningResist7",
+      "group":"LightningResistance",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":71,
+      "lines":["+40% to Lightning Resistance"],
+      "tags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"]
+    },{
+      "id":"LightningResist6",
+      "group":"LightningResistance",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":60,
+      "lines":["+35% to Lightning Resistance"],
+      "tags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"]
+    },{
+      "id":"LightningResist5",
+      "group":"LightningResistance",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":49,
+      "lines":["+30% to Lightning Resistance"],
+      "tags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"]
+    },{
+      "id":"LightningResist4",
+      "group":"LightningResistance",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":37,
+      "lines":["+25% to Lightning Resistance"],
+      "tags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"]
+    },{
+      "id":"LightningResist3",
+      "group":"LightningResistance",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":25,
+      "lines":["+20% to Lightning Resistance"],
+      "tags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"]
+    },{
+      "id":"LightningResist2",
+      "group":"LightningResistance",
+      "type":"SUFFIX",
+      "tier":7,
+      "minLevel":13,
+      "lines":["+15% to Lightning Resistance"],
+      "tags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"]
+    },{
+      "id":"LightningResist1",
+      "group":"LightningResistance",
+      "type":"SUFFIX",
+      "tier":8,
+      "minLevel":1,
+      "lines":["+10% to Lightning Resistance"],
+      "tags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"]
+    },{
+      "id":"ManaGainedFromEnemyDeath6",
+      "group":"ManaGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":56,
+      "lines":["Gain 27 Mana per enemy killed"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaGainedFromEnemyDeath5",
+      "group":"ManaGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":45,
+      "lines":["Gain 20 Mana per enemy killed"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaGainedFromEnemyDeath4",
+      "group":"ManaGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":34,
+      "lines":["Gain 14 Mana per enemy killed"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaGainedFromEnemyDeath3",
+      "group":"ManaGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":23,
+      "lines":["Gain 9 Mana per enemy killed"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaGainedFromEnemyDeath2",
+      "group":"ManaGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":12,
+      "lines":["Gain 5 Mana per enemy killed"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaGainedFromEnemyDeath1",
+      "group":"ManaGainedFromEnemyDeath",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":1,
+      "lines":["Gain 3 Mana per enemy killed"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaLeech3",
+      "group":"ManaLeechPermyriad",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":38,
+      "lines":["Leech 6.9% of Physical Attack Damage as Mana"],
+      "tags":["resource","mana","physical","attack"]
+    },{
+      "id":"ManaLeech2",
+      "group":"ManaLeechPermyriad",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":21,
+      "lines":["Leech 5.9% of Physical Attack Damage as Mana"],
+      "tags":["resource","mana","physical","attack"]
+    },{
+      "id":"ManaRegeneration6",
+      "group":"ManaRegeneration",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":79,
+      "lines":["69% increased Mana Regeneration Rate"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaRegeneration5",
+      "group":"ManaRegeneration",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":55,
+      "lines":["59% increased Mana Regeneration Rate"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaRegeneration4",
+      "group":"ManaRegeneration",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":42,
+      "lines":["49% increased Mana Regeneration Rate"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaRegeneration3",
+      "group":"ManaRegeneration",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":29,
+      "lines":["39% increased Mana Regeneration Rate"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaRegeneration2",
+      "group":"ManaRegeneration",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":18,
+      "lines":["29% increased Mana Regeneration Rate"],
+      "tags":["resource","mana"]
+    },{
+      "id":"ManaRegeneration1",
+      "group":"ManaRegeneration",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":1,
+      "lines":["19% increased Mana Regeneration Rate"],
+      "tags":["resource","mana"]
+    },{
+      "id":"AddedPhysicalDamage9",
+      "group":"PhysicalDamage",
+      "type":"PREFIX",
+      "tier":1,
+      "minLevel":75,
+      "lines":["Adds 19 to 32 Physical Damage to Attacks"],
+      "tags":["physical_damage","damage","physical","attack"]
+    },{
+      "id":"AddedPhysicalDamage8",
+      "group":"PhysicalDamage",
+      "type":"PREFIX",
+      "tier":2,
+      "minLevel":65,
+      "lines":["Adds 15 to 26 Physical Damage to Attacks"],
+      "tags":["physical_damage","damage","physical","attack"]
+    },{
+      "id":"AddedPhysicalDamage7",
+      "group":"PhysicalDamage",
+      "type":"PREFIX",
+      "tier":3,
+      "minLevel":60,
+      "lines":["Adds 11 to 20 Physical Damage to Attacks"],
+      "tags":["physical_damage","damage","physical","attack"]
+    },{
+      "id":"AddedPhysicalDamage6",
+      "group":"PhysicalDamage",
+      "type":"PREFIX",
+      "tier":4,
+      "minLevel":54,
+      "lines":["Adds 10 to 17 Physical Damage to Attacks"],
+      "tags":["physical_damage","damage","physical","attack"]
+    },{
+      "id":"AddedPhysicalDamage5",
+      "group":"PhysicalDamage",
+      "type":"PREFIX",
+      "tier":5,
+      "minLevel":46,
+      "lines":["Adds 7 to 13 Physical Damage to Attacks"],
+      "tags":["physical_damage","damage","physical","attack"]
+    },{
+      "id":"AddedPhysicalDamage4",
+      "group":"PhysicalDamage",
+      "type":"PREFIX",
+      "tier":6,
+      "minLevel":33,
+      "lines":["Adds 6 to 11 Physical Damage to Attacks"],
+      "tags":["physical_damage","damage","physical","attack"]
+    },{
+      "id":"AddedPhysicalDamage3",
+      "group":"PhysicalDamage",
+      "type":"PREFIX",
+      "tier":7,
+      "minLevel":16,
+      "lines":["Adds 4 to 8 Physical Damage to Attacks"],
+      "tags":["physical_damage","damage","physical","attack"]
+    },{
+      "id":"AddedPhysicalDamage2",
+      "group":"PhysicalDamage",
+      "type":"PREFIX",
+      "tier":8,
+      "minLevel":8,
+      "lines":["Adds 3 to 6 Physical Damage to Attacks"],
+      "tags":["physical_damage","damage","physical","attack"]
+    },{
+      "id":"AddedPhysicalDamage1",
+      "group":"PhysicalDamage",
+      "type":"PREFIX",
+      "tier":9,
+      "minLevel":1,
+      "lines":["Adds 2 to 3 Physical Damage to Attacks"],
+      "tags":["physical_damage","damage","physical","attack"]
+    },{
+      "id":"Strength8",
+      "group":"Strength",
+      "type":"SUFFIX",
+      "tier":1,
+      "minLevel":74,
+      "lines":["+33 to Strength"],
+      "tags":["attribute"]
+    },{
+      "id":"Strength7",
+      "group":"Strength",
+      "type":"SUFFIX",
+      "tier":2,
+      "minLevel":66,
+      "lines":["+30 to Strength"],
+      "tags":["attribute"]
+    },{
+      "id":"Strength6",
+      "group":"Strength",
+      "type":"SUFFIX",
+      "tier":3,
+      "minLevel":55,
+      "lines":["+27 to Strength"],
+      "tags":["attribute"]
+    },{
+      "id":"Strength5",
+      "group":"Strength",
+      "type":"SUFFIX",
+      "tier":4,
+      "minLevel":44,
+      "lines":["+24 to Strength"],
+      "tags":["attribute"]
+    },{
+      "id":"Strength4",
+      "group":"Strength",
+      "type":"SUFFIX",
+      "tier":5,
+      "minLevel":33,
+      "lines":["+20 to Strength"],
+      "tags":["attribute"]
+    },{
+      "id":"Strength3",
+      "group":"Strength",
+      "type":"SUFFIX",
+      "tier":6,
+      "minLevel":22,
+      "lines":["+16 to Strength"],
+      "tags":["attribute"]
+    },{
+      "id":"Strength2",
+      "group":"Strength",
+      "type":"SUFFIX",
+      "tier":7,
+      "minLevel":11,
+      "lines":["+12 to Strength"],
+      "tags":["attribute"]
+    },{
+      "id":"Strength1",
+      "group":"Strength",
+      "type":"SUFFIX",
+      "tier":8,
+      "minLevel":1,
+      "lines":["+8 to Strength"],
+      "tags":["attribute"]
+    }]
+}
