@@ -1,6 +1,6 @@
 # PoE2 Affix Optimizer
 
-Juega sin seguir guías. Le das tu build de Path of Exile 2 y un hueco de equipo, y te dice qué **prefijos y sufijos exactos** necesita ese objeto para que tu build haga más daño y aguante más, sin perder el tope de resistencias. Hueco a hueco, tu propia build llega a megabuild con números reales, no copiando el equipo de otro.
+Juega sin seguir guías. Le das tu build de Path of Exile 2 y te dice **qué cambiar en toda la build** (árbol de pasivas, gemas de soporte y, después, joyas y equipo) para que haga más daño y aguante más, ordenado en una sola lista con lo que cuesta cada cambio y por qué ayuda. Para un hueco de equipo te dice además qué **prefijos y sufijos exactos** necesita ese objeto, sin perder el tope de resistencias. Paso a paso, tu propia build llega a megabuild con números reales, no copiando la de otro.
 
 La app no calcula daño ni defensa por su cuenta: usa [Path of Building (PoE2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) sin interfaz (headless, con LuaJIT) para probar cada mod y cada combinación sobre tu build.
 
@@ -13,7 +13,37 @@ Plan completo: [PoE2 Affix Optimizer: Project Plan](https://claude.ai/artifact/6
 - Los datos del personaje solo entran por la API oficial (OAuth), un código de build de PoB o el texto de un objeto copiado con Ctrl+C. Nada de leer memoria, inyectar, automatizar teclado/ratón ni OCR.
 - Se usa entre sesiones de juego, no como overlay.
 
-## Cómo funciona
+## Cómo funciona: asesor de build completo
+
+`POST /api/advise` (o `--advise=mi-build.txt`) carga tu build en PoB y mide cada cambio posible:
+
+| Qué mira | Cómo | Se ordena por |
+|---|---|---|
+| Habilidad principal | El daño es el del grupo que eliges con `mainSkillGroup` (p. ej. Flameblast), no el que PoB adivinó | - |
+| Árbol de pasivas | Cada nodo a 5 puntos o menos, con su camino, igual que los tooltips de PoB | Puntuación por punto |
+| Respec | Nodos hoja que aportan poco, cambiados por un nodo de 1 punto que aporta más | Puntuación neta |
+| Gemas de soporte | Lo que aporta cada soporte actual y cada soporte compatible que no usas en su lugar | Puntuación |
+
+Reglas de cada sugerencia:
+
+- **La defensa es un suelo:** nada que cueste más del 3 % de vida efectiva (`maxEhpLoss`) se recomienda, por mucho daño que dé. Una build que hace mucho daño pero muere de un golpe no es mejor.
+- **Resistencias y atributos:** nada que rompa el tope de resistencias o un requisito de atributos. Cerrar un punto de resistencia que falta vale un 0,5 % de puntuación.
+- **Utilidad aparte:** velocidad de lanzamiento, área, coste de maná, velocidad de movimiento... salen en cada sugerencia y tienen su propia lista. Que PoB no cambie el DPS no quiere decir que no valga nada.
+- **El porqué:** cada sugerencia lista el texto del nodo o de la gema, el camino, lo que aporta lo que quitas y lo que cambia en cada número.
+- **Coste:** puntos de pasiva, respecs y divinas. Las gemas lineage salen con "precio por mirar en trade" (los precios llegan en la fase 4).
+
+Ejemplo con la build de prueba (Sorceress nivel 60, Flameblast sin equipo):
+
+```
+ 1. Coge «Elemental Force» (notable, 3 puntos)
+    puntuación +17.09%  |  DPS +20.9%, IgniteDPS +46.1%, TotalEHP +1.6%  |  coste: 3 puntos, 0 div
+    · Elemental Force: +3% to all Elemental Resistances
+    · Elemental Force: 20% increased Elemental Damage
+    · Camino (2 puntos más): Elemental Damage → Elemental Damage
+    · Por punto: +5.70% de puntuación
+```
+
+## Cómo funciona: optimizador de un hueco
 
 ```
 tu build (código PoB) ──► Spring Boot ──JSON por stdin/stdout──► LuaJIT + PathOfBuilding-PoE2
@@ -83,13 +113,22 @@ java -jar target/poe2-affix-optimizer-0.1.0-SNAPSHOT.jar --stats=mi-build.txt
 
 Imprime DPS, vida, ES, armadura, evasión, EHP, resistencias y atributos, y sale.
 
+### Asesor de build completo
+
+```bash
+java -jar target/poe2-affix-optimizer-0.1.0-SNAPSHOT.jar --advise=mi-build.txt --main-skill=10
+```
+
+Opciones: `--main-skill=N` (grupo de habilidad, sale numerado arriba del informe), `--profile=glass_cannon|balanced|tanky`, `--max-ehp-loss=0.03`, `--max-distance=5`. Con PoB2 real tarda de segundos a un minuto según el tamaño de la build.
+
 ### API
 
 Con la app arrancada (`http://localhost:8080/swagger-ui.html` tiene todo):
 
 | Método | Ruta | Qué hace |
 |---|---|---|
-| `POST` | `/api/pob/stats` | Carga una build (`{"build": "<código PoB o XML>"}`) y devuelve sus stats y su equipo |
+| `POST` | `/api/advise` | Asesor de build completo: árbol, respecs y gemas de soporte, en una lista ordenada con el porqué |
+| `POST` | `/api/pob/stats` | Carga una build (`{"build": "<código PoB o XML>"}`) y devuelve sus stats, su equipo, sus grupos de habilidades y sus puntos de pasiva |
 | `POST` | `/api/pob/evaluate` | Pone un objeto (texto de Ctrl+C) en un hueco y compara con el actual |
 | `POST` | `/api/optimize` | Optimiza un hueco y espera la respuesta |
 | `POST` | `/api/jobs` · `GET /api/jobs/{id}` | Lo mismo en segundo plano |
@@ -109,6 +148,8 @@ curl -X POST localhost:8080/api/optimize -H 'Content-Type: application/json' -d 
   "chaosResistTarget": 0
 }'
 ```
+
+Todas las rutas aceptan `"mainSkillGroup": 10` para calcular el daño de otra habilidad que la guardada en la build.
 
 En vez de `profile` puedes mandar tus pesos: `"weights": {"dps": 0.7, "ehp": 0.2, "pool": 0.1, "armourEvasion": 0}`.
 
@@ -132,27 +173,31 @@ Cada fase termina con una prueba (gate): la siguiente empieza cuando se cumple.
 2. **Fase 1, conectar PoB2 real (hecha):** PoB2 headless con LuaJIT, `bridge.lua` (JSON por stdin/stdout), `ProcessPobBridge` con N procesos en caliente, comando `--stats` y `POST /api/pob/stats`.
    - Gate: los números de `--stats` coinciden con los que enseña la GUI de PoB2 para una build real. Superado el 2026-12-09 con un Gemling Legionnaire importado (PoB2 0.24.0): DPS, vida, ES, armadura, evasión, EHP, golpe máximo, resistencias (también el exceso sobre el tope) y atributos idénticos.
    - Medido: PoB2 arranca en ~3 s por proceso; cada cálculo con un objeto de prueba tarda ~5 ms; optimizar un anillo son ~90 cálculos y < 1 s.
-3. **Fase 2, MVP de un hueco:** datos reales de mods para una base (ya están los de anillo, sacados de PoB2) y el optimizador devuelve el objeto ideal con los cambios de stats.
+3. **Fase 1b, asesor de árbol y gemas (hecha):** elegir la habilidad principal; ordenar nodos del árbol, respecs y cambios de gemas de soporte con su porqué, la utilidad aparte y la defensa como suelo; `POST /api/advise` y `--advise`.
+   - Gate: con tu personaje real, las primeras sugerencias de árbol y gemas suben el DPS en la GUI de PoB2 lo que dice el asesor.
+4. **Fase 2, MVP de un hueco:** datos reales de mods para una base (ya están los de anillo, sacados de PoB2) y el optimizador devuelve el objeto ideal con los cambios de stats.
    - Gate: el objeto sugerido supera al tuyo en la GUI de PoB2 al meterlo a mano.
-4. **Fase 3, todos los huecos e importación:** cada hueco de equipo, importar por código de PoB y por la API oficial si cubre PoE2.
-5. **Fase 4, comprar y craftear:** búsqueda de trade con suma ponderada, ruta de crafteo con probabilidades y coste con precios de poe2.ninja.
-6. **Fase 5, interfaz:** una página sencilla sobre la API REST.
+5. **Fase 3, todos los huecos, joyas y comparar builds:** cada hueco de equipo y las joyas en la misma lista que árbol y gemas; comparar tu build con la de otro jugador (qué diferencia de árbol, gemas, configuración u objetos explica la diferencia de daño); importar por la API oficial si cubre PoE2.
+6. **Fase 4, comprar y craftear:** búsqueda de trade con suma ponderada, precio de cada sugerencia (incluidas gemas lineage y mods de rareza, que también valen en trade), ruta de crafteo con probabilidades y coste con precios de poe2.ninja.
+7. **Fase 5, interfaz:** una página sencilla sobre la API REST.
 
 ## Estructura
 
 ```
 pob-bridge/
-  bridge.lua            puente headless: JSON por stdin/stdout
+  bridge.lua            puente headless: JSON por stdin/stdout (load, stats, evaluate, skills, passives, supports)
   export-moddata.lua    exporta los mods de una clase de objeto desde Data/ModItem.lua de PoB2
+  make-test-build.lua   genera la build de prueba de Flameblast de los tests
 scripts/setup-pob.sh    PoB2 + LuaJIT + lua-utf8 en .pob/, versiones fijadas
 src/main/java/dev/bakaru/affixoptimizer/
   item/        Item, Affix, AffixType
   moddata/     ModDataRepository: mods por base e item level (JSON)
   pob/         PobBridge, ProcessPobBridge (procesos LuaJIT), FakePobBridge (tests), códigos de build
+  advisor/     BuildAdvisor: árbol, respecs y gemas en una lista ordenada con el porqué
   optimizer/   AffixOptimizer, ScoreWeights, HardRules
   jobs/        JobService (optimizaciones en segundo plano)
   api/         controladores REST
-  cli/         --stats
+  cli/         --stats, --advise
 src/main/resources/moddata/ring.json   mods de anillo de PoB2 0.24.0 (mejor tirada de cada tier)
 ```
 
@@ -172,7 +217,7 @@ LUA_PATH="../runtime/lua/?.lua;;" ../../bin/luajit ../../../pob-bridge/export-mo
 mvn test
 ```
 
-Los tests usan `FakePobBridge` y no necesitan Lua. Si existe `.pob/` (después de `setup-pob.sh`), `ProcessPobBridgeTest` además prueba contra PoB2 real con una build de ejemplo guardada por el propio PoB2.
+Los tests usan `FakePobBridge` y no necesitan Lua. Si existe `.pob/` (después de `setup-pob.sh`), `ProcessPobBridgeTest` además prueba contra PoB2 real con dos builds de ejemplo guardadas por el propio PoB2 (una Ranger nivel 1 y una Sorceress nivel 60 con Flameblast, árbol y soportes).
 
 ## Créditos
 
