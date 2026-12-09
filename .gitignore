@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# local PoB2 checkout and tools made by scripts/setup-pob.sh
+.pob/
