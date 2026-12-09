@@ -129,8 +129,8 @@ Cada fase termina con una prueba (gate): la siguiente empieza cuando se cumple.
 
 1. **Fase 0, esqueleto (hecha):** proyecto Spring Boot, modelo, optimizador y puntuación contra un PoB falso; Actuator, pool de procesos de PoB, jobs en segundo plano; tests en verde.
    - Gate: `mvn test` pasa.
-2. **Fase 1, conectar PoB2 real (hecha, falta tu gate):** PoB2 headless con LuaJIT, `bridge.lua` (JSON por stdin/stdout), `ProcessPobBridge` con N procesos en caliente, comando `--stats` y `POST /api/pob/stats`.
-   - Gate: los números de `--stats` coinciden con los que enseña la GUI de PoB2 para **tu** build. Pruébalo con una de tus builds y compara DPS, vida, EHP y resistencias.
+2. **Fase 1, conectar PoB2 real (hecha):** PoB2 headless con LuaJIT, `bridge.lua` (JSON por stdin/stdout), `ProcessPobBridge` con N procesos en caliente, comando `--stats` y `POST /api/pob/stats`.
+   - Gate: los números de `--stats` coinciden con los que enseña la GUI de PoB2 para una build real. Superado el 2026-12-09 con un Gemling Legionnaire importado (PoB2 0.24.0): DPS, vida, ES, armadura, evasión, EHP, golpe máximo, resistencias (también el exceso sobre el tope) y atributos idénticos.
    - Medido: PoB2 arranca en ~3 s por proceso; cada cálculo con un objeto de prueba tarda ~5 ms; optimizar un anillo son ~90 cálculos y < 1 s.
 3. **Fase 2, MVP de un hueco:** datos reales de mods para una base (ya están los de anillo, sacados de PoB2) y el optimizador devuelve el objeto ideal con los cambios de stats.
    - Gate: el objeto sugerido supera al tuyo en la GUI de PoB2 al meterlo a mano.
