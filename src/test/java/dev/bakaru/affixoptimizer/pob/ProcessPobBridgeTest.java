@@ -163,4 +163,21 @@ class ProcessPobBridgeTest {
         assertThat(bridge.load(flameblast).stats().dps()).isEqualTo(gems.base().dps());
         assertThat(bridge.supports(flameblast, 1).base().dps()).isEqualTo(gems.base().dps());
     }
+
+    @Test
+    void comparesTwoBuildsPartByPart() {
+        // the same build ten levels higher: only the level differs
+        String xml = PobXml.withBuildAttribute(flameblast.xml(), "level", "70");
+        PobBuild stronger = PobBuild.ofXml(xml);
+        var report = new dev.bakaru.affixoptimizer.advisor.BuildComparer(bridge).compare(flameblast, stronger);
+
+        assertThat(report.mine().mainSkill()).isEqualTo("Flameblast");
+        assertThat(report.theirs().level()).isEqualTo(70);
+        assertThat(report.alone()).extracting(dev.bakaru.affixoptimizer.advisor.CompareReport.Step::what)
+                .anyMatch(w -> w.startsWith("Nivel del personaje"));
+        // config, gems, tree and gear are identical: those steps change nothing
+        assertThat(report.path()).allMatch(s -> s.changes().isEmpty());
+        assertThat(report.items()).isEmpty();
+        assertThat(report.gems()).isEmpty();
+    }
 }

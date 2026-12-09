@@ -43,6 +43,18 @@ Ejemplo con la build de prueba (Sorceress nivel 60, Flameblast sin equipo):
     · Por punto: +5.70% de puntuación
 ```
 
+## Comparar tu build con la de otro
+
+`--compare=mia.txt --against=suya.txt` (o `POST /api/compare`) explica por qué otra build pega más fuerte o aguanta más: mete cada parte de la otra (configuración de PoB, gemas, árbol, equipo y joyas, nivel) en la tuya, una a una, y PoB dice cuánto vale cada una. Después las suma una tras otra, de modo que los pasos explican el hueco entero. También prueba cada objeto suyo, solo, en tu hueco.
+
+```
+-- Paso a paso hasta su build (los pasos suman el hueco entero)
+  Gemas (niveles, calidad y soportes)                  4% del hueco de daño  |  DPS +40.8%
+  Equipo y joyas                                     100% del hueco de daño  |  DPS +1151.8%
+-- Cada objeto suyo, solo, en tu build
+  Amulet       DPS +223.8%, TotalEHP +9.0%
+```
+
 ## Cómo funciona: optimizador de un hueco
 
 ```
@@ -127,6 +139,7 @@ Con la app arrancada (`http://localhost:8080/swagger-ui.html` tiene todo):
 
 | Método | Ruta | Qué hace |
 |---|---|---|
+| `POST` | `/api/compare` | Por qué otra build es más fuerte: cada parte suya (config, gemas, árbol, equipo, cada objeto) medida en la tuya |
 | `POST` | `/api/advise` | Asesor de build completo: árbol, respecs y gemas de soporte, en una lista ordenada con el porqué |
 | `POST` | `/api/pob/stats` | Carga una build (`{"build": "<código PoB o XML>"}`) y devuelve sus stats, su equipo, sus grupos de habilidades y sus puntos de pasiva |
 | `POST` | `/api/pob/evaluate` | Pone un objeto (texto de Ctrl+C) en un hueco y compara con el actual |
@@ -193,11 +206,12 @@ src/main/java/dev/bakaru/affixoptimizer/
   item/        Item, Affix, AffixType
   moddata/     ModDataRepository: mods por base e item level (JSON)
   pob/         PobBridge, ProcessPobBridge (procesos LuaJIT), FakePobBridge (tests), códigos de build
-  advisor/     BuildAdvisor: árbol, respecs y gemas en una lista ordenada con el porqué
+  advisor/     BuildAdvisor: árbol, respecs y gemas en una lista ordenada con el porqué;
+               BuildComparer: por qué otra build es más fuerte, parte a parte
   optimizer/   AffixOptimizer, ScoreWeights, HardRules
   jobs/        JobService (optimizaciones en segundo plano)
   api/         controladores REST
-  cli/         --stats, --advise
+  cli/         --stats, --advise, --compare
 src/main/resources/moddata/ring.json   mods de anillo de PoB2 0.24.0 (mejor tirada de cada tier)
 ```
 
