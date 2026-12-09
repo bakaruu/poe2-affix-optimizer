@@ -85,6 +85,22 @@ public class ProcessPobBridge implements PobBridge, AutoCloseable {
         });
     }
 
+    @Override
+    public PassiveReport passives(PobBuild build, int maxDistance) {
+        return withWorker(worker -> {
+            worker.ensureLoaded(build, props.callTimeout());
+            return worker.passives(maxDistance, props.callTimeout().multipliedBy(5));
+        });
+    }
+
+    @Override
+    public SupportReport supports(PobBuild build, Integer group) {
+        return withWorker(worker -> {
+            worker.ensureLoaded(build, props.callTimeout());
+            return worker.supports(group, props.callTimeout().multipliedBy(5));
+        });
+    }
+
     public int totalWorkers() {
         return slots.size();
     }

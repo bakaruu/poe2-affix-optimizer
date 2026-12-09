@@ -14,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -66,7 +67,7 @@ class PobWorker implements AutoCloseable {
         Thread.ofVirtual().name("pob-" + number + "-out").start(this::readStdout);
         Thread.ofVirtual().name("pob-" + number + "-err").start(this::readStderr);
 
-        Response ready = await(0, props.startupTimeout(), "start");
+        Response ready = jsonMapper.readValue(await(0, props.startupTimeout(), "start"), Response.class);
         if (!ready.ok()) {
             close();
             throw new PobException("PoB failed to start: " + ready.error());
@@ -104,7 +105,7 @@ class PobWorker implements AutoCloseable {
         loadedBuildId = build.id();
         BuildInfo info = res.build() == null ? new BuildInfo(null, null, null, null) : res.build();
         loadedBuild = new LoadedBuild(info.className(), info.ascendancy(), info.level(), info.mainSkill(),
-                new BuildStats(res.stats()), res.items());
+                new BuildStats(res.stats()), res.items(), res.skills(), res.points());
         return loadedBuild;
     }
 
@@ -118,7 +119,39 @@ class PobWorker implements AutoCloseable {
         return new BuildStats(call(req, timeout).stats());
     }
 
+    PassiveReport passives(int maxDistance, Duration timeout) {
+        Map<String, Object> req = new LinkedHashMap<>();
+        req.put("cmd", "passives");
+        req.put("maxDistance", maxDistance);
+        PassivesWire w = jsonMapper.readValue(callRaw(req, timeout), PassivesWire.class);
+        return new PassiveReport(new BuildStats(w.base()),
+                w.add() == null ? List.of() : w.add().stream().map(NodeWire::toOption).toList(),
+                w.remove() == null ? List.of() : w.remove().stream().map(NodeWire::toOption).toList(),
+                w.points());
+    }
+
+    SupportReport supports(Integer group, Duration timeout) {
+        Map<String, Object> req = new LinkedHashMap<>();
+        req.put("cmd", "supports");
+        if (group != null) {
+            req.put("group", group);
+        }
+        SupportsWire w = jsonMapper.readValue(callRaw(req, timeout), SupportsWire.class);
+        List<SupportReport.CurrentSupport> current = w.supports() == null ? List.of() : w.supports().stream()
+                .map(c -> new SupportReport.CurrentSupport(c.index(), c.name(), new BuildStats(c.without()),
+                        c.swaps() == null ? List.of() : c.swaps().stream()
+                                .map(o -> new SupportReport.SupportOption(o.name(), o.lineage(), new BuildStats(o.result())))
+                                .toList()))
+                .toList();
+        return new SupportReport(new BuildStats(w.base()), w.group(), w.activeSkill(), current);
+    }
+
     private Response call(Map<String, Object> request, Duration timeout) {
+        return jsonMapper.readValue(callRaw(request, timeout), Response.class);
+    }
+
+    /** Sends a request and returns the raw JSON answer, after checking it is not an error. */
+    private String callRaw(Map<String, Object> request, Duration timeout) {
         long id = nextId++;
         request.put("id", id);
         try {
@@ -129,14 +162,15 @@ class PobWorker implements AutoCloseable {
             close();
             throw new PobException("PoB worker " + number + " stopped accepting input", e);
         }
-        Response res = await(id, timeout, String.valueOf(request.get("cmd")));
-        if (!res.ok()) {
-            throw new PobException("PoB: " + firstLine(res.error()));
+        String line = await(id, timeout, String.valueOf(request.get("cmd")));
+        Status status = jsonMapper.readValue(line, Status.class);
+        if (!status.ok()) {
+            throw new PobException("PoB: " + firstLine(status.error()));
         }
-        return res;
+        return line;
     }
 
-    private Response await(long id, Duration timeout, String what) {
+    private String await(long id, Duration timeout, String what) {
         long deadline = System.nanoTime() + timeout.toNanos();
         try {
             while (true) {
@@ -150,9 +184,9 @@ class PobWorker implements AutoCloseable {
                     throw new PobException("PoB worker " + number + " exited (code "
                             + process.waitFor() + ") during '" + what + "'; see the log for its output");
                 }
-                Response res = jsonMapper.readValue(line, Response.class);
+                Status res = jsonMapper.readValue(line, Status.class);
                 if (res.id() == null || res.id() == id) {
-                    return res;
+                    return line;
                 }
                 log.warn("PoB worker {}: dropping answer to old request {}", number, res.id());
             }
@@ -217,8 +251,43 @@ class PobWorker implements AutoCloseable {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
+    record Status(Long id, boolean ok, String error) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
     record Response(Long id, boolean ok, String error, String version, BuildInfo build,
-                    Map<String, Double> stats, Map<String, String> items) {
+                    Map<String, Double> stats, Map<String, String> items, List<SkillGroup> skills,
+                    PassivePoints points) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    record PassivesWire(Map<String, Double> base, List<NodeWire> add, List<NodeWire> remove, PassivePoints points) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    record NodeWire(int id, String name, String type, List<String> stats, Integer distance, List<NodeRef> path,
+                    Map<String, Double> result) {
+
+        PassiveReport.NodeOption toOption() {
+            return new PassiveReport.NodeOption(id, name, type, stats, distance == null ? 0 : distance,
+                    path == null ? List.of() : path.stream().map(NodeRef::name).toList(), new BuildStats(result));
+        }
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    record NodeRef(int id, String name) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    record SupportsWire(Map<String, Double> base, int group, String activeSkill, List<CurrentWire> supports) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    record CurrentWire(int index, String name, Map<String, Double> without, List<OptionWire> swaps) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    record OptionWire(String name, boolean lineage, Map<String, Double> result) {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

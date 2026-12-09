@@ -1,6 +1,9 @@
 package dev.bakaru.affixoptimizer.pob;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -52,16 +55,115 @@ public class FakePobBridge implements PobBridge {
         return b;
     }
 
+    /** Made-up passive nodes within reach: name, type, distance, stat lines. */
+    private static final List<FakeNode> REACHABLE = List.of(
+            new FakeNode(1, "Fake Fire Notable", "Notable", 3, List.of("30% increased Fire Damage")),
+            new FakeNode(2, "Fake Life Node", "Normal", 1, List.of("+40 to maximum Life")),
+            new FakeNode(3, "Fake Speed Node", "Normal", 1, List.of("8% increased Attack Speed")),
+            new FakeNode(4, "Fake Resist Node", "Normal", 1, List.of("+15% to Lightning Resistance")),
+            new FakeNode(5, "Fake Armour Notable", "Notable", 2, List.of("+400 to Armour")));
+    /** Made-up allocated leaves: removing one takes its stats away. */
+    private static final List<FakeNode> LEAVES = List.of(
+            new FakeNode(11, "Fake Evasion Node", "Normal", 0, List.of("+200 to Evasion Rating")),
+            new FakeNode(12, "Fake Fire Res Node", "Normal", 0, List.of("+20% to Fire Resistance")));
+    /** Supports in the fake main skill, and the stat line each one stands for. */
+    private static final Map<String, String> SUPPORTS = linked(
+            "Fake Damage Support", "20% increased Fire Damage",
+            "Fake Utility Support", "+5 to Dexterity");
+    /** Supports not in use, and their stat line. */
+    private static final Map<String, String> SPARE_SUPPORTS = linked(
+            "Fake Big Damage Support", "40% increased Fire Damage",
+            "Fake Speed Support", "15% increased Attack Speed",
+            "Fake Lineage Support", "60% increased Fire Damage");
+
+    private static Map<String, String> linked(String... kv) {
+        Map<String, String> m = new LinkedHashMap<>();
+        for (int i = 0; i < kv.length; i += 2) {
+            m.put(kv[i], kv[i + 1]);
+        }
+        return m;
+    }
+
+    private record FakeNode(int id, String name, String type, int distance, List<String> stats) {
+    }
+
     @Override
     public LoadedBuild load(PobBuild build) {
+        Map<String, Double> raw = withEverything();
+        List<SkillGroup.Gem> gems = new ArrayList<>();
+        gems.add(new SkillGroup.Gem("Fake Fire Arrow", 20, 0, true, false));
+        SUPPORTS.keySet().forEach(name -> gems.add(new SkillGroup.Gem(name, 1, 0, true, true)));
+        List<SkillGroup> skills = List.of(
+                new SkillGroup(1, "Main", null, true, true, "Fake Fire Arrow", gems),
+                new SkillGroup(2, null, null, true, false, "Fake Totem",
+                        List.of(new SkillGroup.Gem("Fake Totem", 20, 0, true, false))));
+        return new LoadedBuild("Ranger", "Deadeye", 90, "Fake Fire Arrow", finish(raw), equipped, skills,
+                new PassivePoints(110, 112));
+    }
+
+    /** Base stats plus the gear, the allocated leaves and the supports. */
+    private Map<String, Double> withEverything() {
         Map<String, Double> raw = new HashMap<>(base);
         equipped.values().forEach(text -> applyItem(raw, text));
-        return new LoadedBuild("Ranger", "Deadeye", 90, "Fake Fire Arrow", finish(raw), equipped);
+        LEAVES.forEach(n -> n.stats().forEach(line -> applyLine(raw, line)));
+        SUPPORTS.values().forEach(line -> applyLine(raw, line));
+        return raw;
+    }
+
+    @Override
+    public PassiveReport passives(PobBuild build, int maxDistance) {
+        BuildStats now = finish(withEverything());
+        List<PassiveReport.NodeOption> add = new ArrayList<>();
+        for (FakeNode n : REACHABLE) {
+            if (n.distance() <= maxDistance) {
+                Map<String, Double> raw = withEverything();
+                n.stats().forEach(line -> applyLine(raw, line));
+                List<String> path = n.distance() > 1 ? java.util.Collections.nCopies(n.distance() - 1, "Fake Path Node")
+                        : List.of();
+                add.add(new PassiveReport.NodeOption(n.id(), n.name(), n.type(), n.stats(), n.distance(), path,
+                        finish(raw)));
+            }
+        }
+        List<PassiveReport.NodeOption> remove = new ArrayList<>();
+        for (FakeNode n : LEAVES) {
+            Map<String, Double> raw = withEverything();
+            n.stats().forEach(line -> applyLine(raw, negate(line)));
+            remove.add(new PassiveReport.NodeOption(n.id(), n.name(), n.type(), n.stats(), 0, List.of(), finish(raw)));
+        }
+        return new PassiveReport(now, add, remove, new PassivePoints(110, 112));
+    }
+
+    @Override
+    public SupportReport supports(PobBuild build, Integer group) {
+        BuildStats now = finish(withEverything());
+        List<SupportReport.CurrentSupport> current = new ArrayList<>();
+        int index = 2;
+        for (Map.Entry<String, String> support : SUPPORTS.entrySet()) {
+            Map<String, Double> without = withEverything();
+            applyLine(without, negate(support.getValue()));
+            List<SupportReport.SupportOption> swaps = new ArrayList<>();
+            SPARE_SUPPORTS.forEach((name, line) -> {
+                Map<String, Double> raw = withEverything();
+                applyLine(raw, negate(support.getValue()));
+                applyLine(raw, line);
+                swaps.add(new SupportReport.SupportOption(name, name.contains("Lineage"), finish(raw)));
+            });
+            current.add(new SupportReport.CurrentSupport(index++, support.getKey(), finish(without), swaps));
+        }
+        return new SupportReport(now, group == null ? 1 : group, "Fake Fire Arrow", current);
+    }
+
+    /** "+40 to maximum Life" becomes "-40 to maximum Life". */
+    private static String negate(String line) {
+        String plain = line.startsWith("+") ? line.substring(1) : line;
+        return plain.startsWith("-") ? plain.substring(1) : "-" + plain;
     }
 
     @Override
     public BuildStats evaluate(PobBuild build, String slot, String itemText) {
         Map<String, Double> raw = new HashMap<>(base);
+        LEAVES.forEach(n -> n.stats().forEach(line -> applyLine(raw, line)));
+        SUPPORTS.values().forEach(line -> applyLine(raw, line));
         equipped.forEach((s, text) -> {
             if (!s.equals(slot)) {
                 applyItem(raw, text);

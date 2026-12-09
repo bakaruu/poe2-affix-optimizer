@@ -16,4 +16,19 @@ public interface PobBridge {
      * @param itemText item in PoB text format, or {@code null} for an empty slot
      */
     BuildStats evaluate(PobBuild build, String slot, String itemText);
+
+    /**
+     * Passive tree what-ifs: every node reachable within {@code maxDistance} points (small nodes only when they are
+     * one point away; further ones count as part of a bigger node's path) and every allocated node that can be
+     * taken out alone.
+     */
+    PassiveReport passives(PobBuild build, int maxDistance);
+
+    /**
+     * Support gem what-ifs for one skill group: what each support is worth and every compatible support in its
+     * place.
+     *
+     * @param group PoB's 1-based skill group number, or {@code null} for the main skill
+     */
+    SupportReport supports(PobBuild build, Integer group);
 }
