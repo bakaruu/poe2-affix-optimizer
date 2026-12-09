@@ -43,7 +43,6 @@ local STAT_KEYS = {
 	"FireResist", "ColdResist", "LightningResist", "ChaosResist",
 	"FireResistTotal", "ColdResistTotal", "LightningResistTotal", "ChaosResistTotal",
 	"FireResistOverCap", "ColdResistOverCap", "LightningResistOverCap", "ChaosResistOverCap",
-	"FireResistMax", "ColdResistMax", "LightningResistMax", "ChaosResistMax",
 	-- attributes and requirements
 	"Str", "Dex", "Int", "ReqStr", "ReqDex", "ReqInt",
 	-- misc
@@ -61,6 +60,13 @@ local function collectStats(output)
 		local value = output[key]
 		if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
 			stats[key] = value
+		end
+	end
+	-- PoB has no ...ResistMax output; the cap is the final value plus what is missing to reach it
+	for _, elem in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
+		local final, missing = output[elem .. "Resist"], output["Missing" .. elem .. "Resist"]
+		if type(final) == "number" and type(missing) == "number" then
+			stats[elem .. "ResistMax"] = final + missing
 		end
 	end
 	-- One number to optimise for damage: Full DPS when the build marks skills for it, else the main skill.

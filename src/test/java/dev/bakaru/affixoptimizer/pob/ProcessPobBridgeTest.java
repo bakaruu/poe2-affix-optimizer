@@ -66,6 +66,7 @@ class ProcessPobBridgeTest {
         assertThat(s.get("Life")).isEqualTo(97.0);
         assertThat(s.get("FireResist")).isEqualTo(-30.0);
         assertThat(s.get("ColdResist")).isEqualTo(-50.0);
+        assertThat(s.get("FireResistMax")).isEqualTo(75.0);
     }
 
     @Test
