@@ -43,6 +43,24 @@ class ApiTest {
     }
 
     @Test
+    void adviseTheWholeBuild() throws Exception {
+        mvc.perform(post("/api/advise").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"build":"<PathOfBuilding2><Build/></PathOfBuilding2>","mainSkillGroup":1,
+                                 "profile":"balanced","maxEhpLoss":0.03}"""))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.mainSkill", is("Fake Fire Arrow")))
+                .andExpect(jsonPath("$.skills", hasSize(2)))
+                .andExpect(jsonPath("$.top[0].title", notNullValue()))
+                .andExpect(jsonPath("$.top[0].why", notNullValue()))
+                .andExpect(jsonPath("$.passives[0].kind", notNullValue()))
+                .andExpect(jsonPath("$.supports[0].kind", is("SUPPORT")));
+        mvc.perform(post("/api/advise").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"build\":\"<PathOfBuilding2/>\",\"maxEhpLoss\":2}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void badInputIsA400() throws Exception {
         mvc.perform(post("/api/optimize").contentType(MediaType.APPLICATION_JSON)
                         .content("""

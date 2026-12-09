@@ -29,13 +29,13 @@ public class PobController {
     @PostMapping("/stats")
     @Operation(summary = "Load a build and return what PoB calculates for it (DPS, EHP, resistances...)")
     public LoadedBuild stats(@Valid @RequestBody BuildRequest body) {
-        return pob.load(PobBuild.parse(body.build()));
+        return pob.load(body.toBuild());
     }
 
     @PostMapping("/evaluate")
     @Operation(summary = "Put an item in a slot and compare the build's stats with its current item")
     public EvaluateResponse evaluate(@Valid @RequestBody EvaluateRequest body) {
-        PobBuild build = PobBuild.parse(body.build());
+        PobBuild build = PobBuild.parse(body.build()).withMainSocketGroup(body.mainSkillGroup());
         BuildStats current = pob.load(build).stats();
         String item = body.item() == null || body.item().isBlank() ? null : body.item();
         BuildStats withItem = pob.evaluate(build, body.slot(), item);
